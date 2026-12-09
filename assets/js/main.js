@@ -12,17 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const applyTheme = (theme) => {
     if (theme === 'light') {
       document.body.classList.add('light');
-      icon.textContent = '🌙';
+      icon.textContent = 'Sombre';
     } else {
       document.body.classList.remove('light');
-      icon.textContent = '☀️';
+      icon.textContent = 'Clair';
     }
   };
 
-  applyTheme(saved || 'dark');
+  applyTheme(saved || 'light');
   toggle.addEventListener('click', () => {
     const isLight = document.body.classList.toggle('light');
-    icon.textContent = isLight ? '🌙' : '☀️';
+    icon.textContent = isLight ? 'Sombre' : 'Clair';
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
   });
 
