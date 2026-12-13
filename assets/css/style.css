@@ -798,3 +798,29 @@ body.light{--bg:#ffffff;--bg2:#f6f8fb;--surface:#ffffff;--border:#e2e8f0;--accen
 .rs-bilan p{font-size:.9rem;color:var(--muted);line-height:1.8}
 .rs-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
 @media(max-width:768px){.rs-grid,.rs-weeks{grid-template-columns:1fr}.rs-card dl{grid-template-columns:1fr;gap:.1rem}.rs-card dd{margin-bottom:.6rem}}
+
+/* --- Onglets (ensembles de projets, stages) --- */
+.tabset-pane{display:none}
+.tabset-pane.active{display:block}
+.tabset-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tabset-nav>button{font:inherit;font-size:.85rem;cursor:pointer;background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:.55rem 1rem}
+.tabset-nav>button:hover{border-color:var(--accent);color:var(--text)}
+.tabset-nav>button.active{color:var(--accent);border-color:var(--accent);background:var(--bg2);font-weight:600}
+.ens-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.75rem}
+.ens-nav>button{text-align:left;display:flex;flex-direction:column;gap:.3rem;padding:1.1rem 1.25rem;border-radius:8px}
+.ens-nav .ens-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);font-weight:600}
+.ens-nav strong{font-size:1.05rem;color:var(--text);font-weight:600}
+.ens-nav .ens-sub,.ens-nav .ens-count{font-size:.8rem;color:var(--muted);font-weight:400}
+.ens-ctx{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-bottom:1.25rem}
+.ens-ctx h4{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.ens-ctx p,.ens-ctx li{font-size:.88rem;color:var(--muted);line-height:1.7}
+.ens-ctx ul{list-style:none;padding:0}
+.ens-ctx li{padding:.15rem 0}
+.stage-head{margin-bottom:1.25rem}
+.stage-head h3{font-size:1.25rem;font-weight:600;margin-bottom:.6rem}
+.stage-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.stage-tags span{font-size:.75rem;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.2rem .7rem}
+.tabset-nav.sub>button{padding:.4rem .85rem;font-size:.8rem}
+.rs-note{font-size:.9rem;color:var(--muted);line-height:1.7}
+.projet-card+.projet-card{margin-top:1rem}
+@media(max-width:768px){.ens-nav,.ens-ctx{grid-template-columns:1fr}}
