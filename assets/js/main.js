@@ -132,11 +132,26 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
+
+  /* ─── ONGLETS (ensembles de projets, stages) ─── */
+  document.querySelectorAll('.tabset').forEach(set => {
+    const btns  = set.querySelectorAll(':scope > .tabset-nav > button');
+    const panes = set.querySelectorAll(':scope > .tabset-pane');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      panes.forEach(p => {
+        const on = p.dataset.pane === b.dataset.pane;
+        p.classList.toggle('active', on);
+        if (on) p.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      });
+    }));
+  });
+
   /* ─── NAVBAR SCROLL EFFECT ─── */
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 80) {
-      navbar.style.borderBottomColor = 'rgba(249,115,22,0.15)';
+      navbar.style.borderBottomColor = 'rgba(37,99,235,0.15)';
     } else {
       navbar.style.borderBottomColor = '';
     }
